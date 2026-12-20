@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tatry24-station-qc"
+version = "0.1.0"
+description = "Offline clock checks and elevation-aware screening for minute weather observations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{name = "Tatry24 Open Weather Initiative"}]
+dependencies = ["tzdata; sys_platform == 'win32'"]
+keywords = ["weather", "quality-control", "meteorology", "time-series"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "tzdata"]
+
+[project.urls]
+Repository = "https://github.com/kamziksvk/tatry24-station-qc"
+Issues = "https://github.com/kamziksvk/tatry24-station-qc/issues"
+
+[tool.setuptools]
+py-modules = ["station_qc"]
+
+[tool.ruff]
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
